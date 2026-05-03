@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Quality Predictor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Air Quality Predictor</h2>
+    <input type="number" id="pm25" placeholder="PM2.5">
+    <input type="number" id="co" placeholder="CO Level">
+    <input type="number" id="temp" placeholder="Temperature (°C)">
+    <input type="number" id="humidity" placeholder="Humidity (%)">
+    <br>
+    <button onclick="predictAQI()">Predict AQI</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function predictAQI() {
+      let pm25 = parseFloat(document.getElementById('pm25').value) || 0;
+      let co = parseFloat(document.getElementById('co').value) || 0;
+      let temp = parseFloat(document.getElementById('temp').value) || 0;
+      let humidity = parseFloat(document.getElementById('humidity').value) || 0;
+
+      // Simple fake formula for frontend demo
+      let aqi = (pm25 * 0.5) + (co * 10) + (temp * 0.2) + (humidity * 0.1);
+      aqi = Math.round(aqi);
+
+      let category = "";
+
+      if (aqi <= 50) category = "Good 😊";
+      else if (aqi <= 100) category = "Moderate 😐";
+      else if (aqi <= 150) category = "Unhealthy for Sensitive 😷";
+      else if (aqi <= 200) category = "Unhealthy 🤢";
+      else category = "Very Unhealthy ☠️";
+
+      document.getElementById('result').innerHTML = `AQI: ${aqi} <br> ${category}`;
+    }
+  </script>
+</body>
+</html>
